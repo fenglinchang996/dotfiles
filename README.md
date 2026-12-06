@@ -196,22 +196,23 @@ Since version 2.0, Stow uses a two-phase algorithm that first scans for conflict
 
 Now, with Stow, managing dotfiles in a version control system is much easier. We can use Git to keep our dotfiles in sync with the repository.
 
-## Prerequisite
+## Prerequisites
 
-- Install Stow: The easiest way to install Stow is through a package for your OS. For example:
+- **Install Stow**: The easiest way to install Stow is through a package manager for your OS. For example:
+  - macOS: `brew install stow`
+  - Ubuntu: `sudo apt install stow`
 
-  - MacOS: `brew install stow`.
-  - Ubuntu: `sudo apt install stow`.
-
-- Install packages (and their dependencies) related to the dotfiles:
-
-  - [Gohstty](https://ghostty.org): Install [gohstty](https://ghostty.org/docs/install/binary)
-  - [Zsh](https://zsh.sourceforge.io): Built-in on MacOS/Linux. The configuration files of Zsh is `.zshrc`. Many packages add scripts to `.zshrc` for configuring their settings, including those I installed: [Starship](https://starship.rs), [fzf](https://github.com/junegunn/fzf), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [tree](https://oldmanprogrammer.net/source.php?dir=projects/tree), [zoxide](https://github.com/ajeetdsouza/zoxide), [pyenv](https://github.com/pyenv/pyenv), and [nvm](https://github.com/nvm-sh/nvm).
-  - [Vim](https://www.vim.org): Built-in on MacOS/Linux
-  - [Zellij](https://zellij.dev): install [zellij](https://github.com/zellij-org/zellij/blob/main/docs/THIRD_PARTY_INSTALL.md)
-  - [Zim](https://zimfw.sh/#install): Install [zim](https://github.com/zimfw/zimfw?tab=readme-ov-file#installation)
-  - [Starship](https://starship.rs): Install with `brew install starship`. Zsh uses `starship/.config/starship.toml` for its prompt configuration.
-  - [Neovim](https://neovim.io): Install [neovim](https://github.com/neovim/neovim/blob/master/INSTALL.md), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [lazygit](https://github.com/jesseduffield/lazygit), and [delta](https://github.com/dandavison/delta)
+- **Install packages (and their dependencies) related to the dotfiles**:
+  - [Ghostty](https://ghostty.org): See [installation guide](https://ghostty.org/docs/install/binary).
+  - [Git](https://git-scm.com): Built-in on macOS/Linux (or see [downloads](https://git-scm.com/downloads)). Uses [delta](https://github.com/dandavison/delta) as the diff pager.
+  - [Lazygit](https://github.com/jesseduffield/lazygit): See [installation guide](https://github.com/jesseduffield/lazygit#installation). Uses [delta](https://github.com/dandavison/delta) for custom diff rendering.
+  - [Neovim](https://neovim.io): See [installation guide](https://github.com/neovim/neovim/blob/master/INSTALL.md). Recommended dependencies: [ripgrep](https://github.com/BurntSushi/ripgrep) and [fd](https://github.com/sharkdp/fd).
+  - [Starship](https://starship.rs): See [installation guide](https://starship.rs/guide/#%F0%9F%9A%80-installation). Used by Zsh for prompt configuration.
+  - [superfile](https://superfile.dev): See [installation guide](https://superfile.dev/getting-started/installation/). Uses `zoxide` for directory navigation and `nvim` for editing.
+  - [Vim](https://www.vim.org): Built-in on macOS/Linux.
+  - [Zellij](https://zellij.dev): See [installation guide](https://zellij.dev/documentation/installation).
+  - [Zim](https://zimfw.sh): See [installation guide](https://github.com/zimfw/zimfw#installation).
+  - [Zsh](https://zsh.sourceforge.io): Built-in on macOS/Linux. The configuration file (`.zshrc`) also integrates [fzf](https://github.com/junegunn/fzf), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [tree](https://oldmanprogrammer.net/source.php?dir=projects/tree), [zoxide](https://github.com/ajeetdsouza/zoxide), [pyenv](https://github.com/pyenv/pyenv), and [nvm](https://github.com/nvm-sh/nvm).
 
 ## Usage (For me)
 
@@ -228,7 +229,7 @@ Now, with Stow, managing dotfiles in a version control system is much easier. We
 
    ```bash
    cd $HOME/dotfiles
-   stow ghostty git lazygit nvim starship vim zellij zim zsh
+   stow ghostty git lazygit nvim starship superfile vim zellij zim zsh
    ```
 
    The conflicts may occur if the target directory contains a file or symlink with the same name as the dotfile being stowed. Resolve the conflicts and then re-run the Stow command.
