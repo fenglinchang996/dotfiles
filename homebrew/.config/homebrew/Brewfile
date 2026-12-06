@@ -16,15 +16,13 @@ brew "ripgrep"
 brew "zoxide"
 
 # Git & Editor
+brew "gh"
 brew "git-delta"
 brew "lazygit"
-brew "markdownlint-cli2"
 brew "neovim"
 
 # Dev Toolchains
-brew "fnm"
-brew "pnpm"
-brew "uv"
+brew "mise"
 
 # Media
 brew "ffmpeg"
