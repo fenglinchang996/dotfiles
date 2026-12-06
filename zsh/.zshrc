@@ -1,7 +1,6 @@
 # ------------------------------------------------------------------------------
 # 1. Environment Variables
 # ------------------------------------------------------------------------------
-export XDG_CONFIG_HOME="$HOME/.config"
 export EDITOR="nvim"
 export BAT_THEME="TwoDark"
 
@@ -129,9 +128,9 @@ if (( $+commands[eza] )); then
   alias lt="eza --tree --level=2 --icons"
 fi
 
-# fnm
-if (( $+commands[fnm] )); then
-  eval "$(fnm env --use-on-cd)"
+# mise
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
 fi
 
 # mole
