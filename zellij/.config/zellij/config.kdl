@@ -1,117 +1,77 @@
-// Reference: https://github.com/zellij-org/zellij/blob/main/zellij-utils/assets/config/default.kdl
-// If you'd like to override the default keybindings completely, be sure to change "keybinds" to "keybinds clear-defaults=true"
 keybinds {
-    // unbind "Ctrl h"
-    normal {
-        // uncomment this and adjust key if using copy_on_select=false
-        // bind "Alt c" { Copy; }
-        unbind "Ctrl o"
-        bind "Ctrl x" { SwitchToMode "Session"; }
-        bind "Alt t" { NewTab; }
-        bind "Alt x" { CloseFocus; }
-        bind "Alt z" { ToggleFocusFullscreen; }
-        bind "Alt Shift Left" { GoToPreviousTab; }
-        bind "Alt Shift Right" { GoToNextTab; }
-        bind "Alt 1" { GoToTab 1; }
-        bind "Alt 2" { GoToTab 2; }
-        bind "Alt 3" { GoToTab 3; }
-        bind "Alt 4" { GoToTab 4; }
-        bind "Alt 5" { GoToTab 5; }
-        bind "Alt 6" { GoToTab 6; }
-        bind "Alt 7" { GoToTab 7; }
-        bind "Alt 8" { GoToTab 8; }
-        bind "Alt 9" { GoToTab 9; }
-    }
     session {
         unbind "Ctrl o"
-        bind "Ctrl x" { SwitchToMode "Normal"; }
+        bind "Ctrl x" "Enter" "Esc" { SwitchToMode "Locked"; }
     }
-    locked {
-        bind "Alt f" { ToggleFloatingPanes; }
-        bind "Alt n" { NewPane; }
-        bind "Alt t" { NewTab; }
-        bind "Alt x" { CloseFocus; }
-        bind "Alt z" { ToggleFocusFullscreen; }
-        bind "Alt i" { MoveTab "Left"; }
-        bind "Alt o" { MoveTab "Right"; }
-        bind "Alt Left" { MoveFocusOrTab "Left"; }
-        bind "Alt Right" { MoveFocusOrTab "Right"; }
-        bind "Alt Down" { MoveFocus "Down"; }
-        bind "Alt Up" { MoveFocus "Up"; }
-        bind "Alt Shift Left" { GoToPreviousTab; }
-        bind "Alt Shift Right" { GoToNextTab; }
-        bind "Alt =" "Alt +" { Resize "Increase"; }
-        bind "Alt -" { Resize "Decrease"; }
-        bind "Alt [" { PreviousSwapLayout; }
-        bind "Alt ]" { NextSwapLayout; }
-        bind "Alt 1" { GoToTab 1; }
-        bind "Alt 2" { GoToTab 2; }
-        bind "Alt 3" { GoToTab 3; }
-        bind "Alt 4" { GoToTab 4; }
-        bind "Alt 5" { GoToTab 5; }
-        bind "Alt 6" { GoToTab 6; }
-        bind "Alt 7" { GoToTab 7; }
-        bind "Alt 8" { GoToTab 8; }
-        bind "Alt 9" { GoToTab 9; }
+    resize {
+        bind "Alt r" "Enter" "Esc" { SwitchToMode "Locked"; }
+    }
+    renametab {
+        bind "Enter" { SwitchToMode "Locked"; }
+        bind "Esc" { UndoRenameTab; SwitchToMode "Locked"; }
+    }
+    renamepane {
+        bind "Enter" { SwitchToMode "Locked"; }
+        bind "Esc" { UndoRenamePane; SwitchToMode "Locked"; }
     }
     shared_except "session" "locked" {
         unbind "Ctrl o"
         bind "Ctrl x" { SwitchToMode "Session"; }
     }
-}
+    shared_except "resize" "renametab" "renamepane" {
+        bind "Alt r" { SwitchToMode "Resize"; }
+    }
+    // Alt-prefixed keybindings
+    shared_except "renametab" "renamepane" {
+        // Pane focus
+        bind "Alt h" "Alt Left" { MoveFocus "Left"; }
+        bind "Alt j" "Alt Down" { MoveFocus "Down"; }
+        bind "Alt k" "Alt Up" { MoveFocus "Up"; }
+        bind "Alt l" "Alt Right" { MoveFocus "Right"; }
 
-//
-// Toggle between having pane frames around the panes
-// Options:
-//   - true (default)
-//   - false
-//
-pane_frames true
+        // Pane actions
+        bind "Alt v" { NewPane "Right"; }
+        bind "Alt -" { NewPane "Down"; }
+        bind "Alt x" { CloseFocus; }
+        bind "Alt z" { ToggleFocusFullscreen; }
+        bind "Alt e" { EditScrollback; }
+        bind "Alt P" { SwitchToMode "RenamePane"; PaneNameInput 0; }
 
-// Set the pane frame style when pane_frames is enabled
-// Options:
-//   - titles (default - draw a title above each pane)
-//   - full (draw a full frame around each pane)
-//   - none (equivalent to pane_frames false)
-//
-pane_frame_style "full"
+        // Tab actions
+        bind "Alt c" { NewTab; }
+        bind "Alt p" "Alt Shift Left" { GoToPreviousTab; }
+        bind "Alt n" "Alt Shift Right" { GoToNextTab; }
+        bind "Alt T" { SwitchToMode "RenameTab"; TabNameInput 0; }
+        bind "Alt X" { CloseTab; }
+        bind "Alt 1" { GoToTab 1; }
+        bind "Alt 2" { GoToTab 2; }
+        bind "Alt 3" { GoToTab 3; }
+        bind "Alt 4" { GoToTab 4; }
+        bind "Alt 5" { GoToTab 5; }
+        bind "Alt 6" { GoToTab 6; }
+        bind "Alt 7" { GoToTab 7; }
+        bind "Alt 8" { GoToTab 8; }
+        bind "Alt 9" { GoToTab 9; }
 
-// Define color themes for Zellij
-// For more examples, see: https://github.com/zellij-org/zellij/tree/main/example/themes
-// Once these themes are defined, one of them should to be selected in the "theme" section of this file
-//
-themes {
-    tokyo-night-storm {
-        fg 169 177 214
-        bg 36 40 59
-        black 56 62 90
-        red 249 51 87
-        green 158 206 106
-        yellow 224 175 104
-        blue 122 162 247
-        magenta 187 154 247
-        cyan 42 195 222
-        white 192 202 245
-        orange 255 158 100
+        // Session actions
+        bind "Alt q" { Detach; }
+        bind "Alt w" {
+            LaunchOrFocusPlugin "session-manager" {
+                floating true
+                move_to_focused_tab true
+            }
+        }
+
+        // Zellij-specific actions
+        bind "Alt f" { ToggleFloatingPanes; }
+        bind "Alt i" { MoveTab "Left"; }
+        bind "Alt o" { MoveTab "Right"; }
+        bind "Alt [" { PreviousSwapLayout; }
+        bind "Alt ]" { NextSwapLayout; }
     }
 }
 
-// Choose the theme that is specified in the themes section.
-// Default: default
-//
+pane_frame_style "full"
 theme "tokyo-night-storm"
-
-// Choose the mode that zellij uses when starting up.
-// Default: normal
-//
 default_mode "locked"
-
-// Request simplified UI (without arrow fonts) from plugins
-// Default: false
-//
 simplified_ui true
-
-// Enable or disable automatic copy (and clear) of selection when releasing mouse
-// Default: true
-//
-// copy_on_select false
