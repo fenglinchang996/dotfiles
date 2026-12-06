@@ -1,0 +1,48 @@
+# Taps
+tap "shaunsingh/sfmono-nerd-font-ligaturized", "https://github.com/shaunsingh/homebrew-SFMono-Nerd-Font-Ligaturized"
+
+# Shell & Terminal
+brew "bash"
+brew "starship"
+brew "superfile"
+brew "zellij"
+
+# Modern CLI Tools
+brew "bat"
+brew "eza"
+brew "fd"
+brew "fzf"
+brew "ripgrep"
+brew "zoxide"
+
+# Git & Editor
+brew "git-delta"
+brew "lazygit"
+brew "markdownlint-cli2"
+brew "neovim"
+
+# Dev Toolchains
+brew "fnm"
+brew "pnpm"
+brew "uv"
+
+# Media
+brew "ffmpeg"
+brew "yt-dlp"
+
+# System & Dotfiles
+brew "mole"
+brew "stow"
+
+# Terminal & Fonts
+cask "font-lxgw-wenkai-mono-tc"
+cask "font-sf-mono-nerd-font-ligaturized"
+cask "ghostty"
+
+# Dev & Cloud
+cask "codex"
+cask "gcloud-cli"
+cask "git-credential-manager"
+
+# macOS Apps & Utilities
+cask "maccy"
