@@ -6,7 +6,7 @@ git:
   # Custom diff renderers using delta and Git built-ins
   # Press '|' in Lazygit to cycle between diff renderers, '\' to cycle back
   diffRenderers:
-    # 1. Default: Delta using theme configured in ~/.gitconfig
+    # 1. Default: Delta using theme configured in git config
     - type: "stdinFilter"
       name: "delta"
       command: "delta --paging=never"

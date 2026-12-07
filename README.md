@@ -204,36 +204,42 @@ Now, with Stow, managing dotfiles in a version control system is much easier. We
 
 - **Install packages (and their dependencies) related to the dotfiles**:
   - [Ghostty](https://ghostty.org): See [installation guide](https://ghostty.org/docs/install/binary).
-  - [Git](https://git-scm.com): Built-in on macOS/Linux (or see [downloads](https://git-scm.com/downloads)). Uses [delta](https://github.com/dandavison/delta) as the diff pager.
+  - [Git](https://git-scm.com): Built-in on macOS/Linux (or see [downloads](https://git-scm.com/downloads)). Uses [delta](https://github.com/dandavison/delta) as the diff pager; shared config lives in `~/.config/git/config` and machine-local settings (`[user]` and credentials) live in `~/.gitconfig`.
+  - [Homebrew](https://brew.sh): macOS package manager. See [installation guide](https://brew.sh). Packages are declared in `homebrew/.config/homebrew/Brewfile`.
   - [Lazygit](https://github.com/jesseduffield/lazygit): See [installation guide](https://github.com/jesseduffield/lazygit#installation). Uses [delta](https://github.com/dandavison/delta) for custom diff rendering.
+  - [mise](https://mise.jdx.dev): See [installation guide](https://mise.jdx.dev/installing-mise.html). Manages dev toolchains (`node`, `pnpm`, `uv`, `markdownlint-cli2`).
   - [Neovim](https://neovim.io): See [installation guide](https://github.com/neovim/neovim/blob/master/INSTALL.md). Recommended dependencies: [ripgrep](https://github.com/BurntSushi/ripgrep) and [fd](https://github.com/sharkdp/fd).
   - [Starship](https://starship.rs): See [installation guide](https://starship.rs/guide/#%F0%9F%9A%80-installation). Used by Zsh for prompt configuration.
   - [superfile](https://superfile.dev): See [installation guide](https://superfile.dev/getting-started/installation/). Uses `zoxide` for directory navigation and `nvim` for editing.
   - [Vim](https://www.vim.org): Built-in on macOS/Linux.
   - [Zellij](https://zellij.dev): See [installation guide](https://zellij.dev/documentation/installation).
   - [Zim](https://zimfw.sh): See [installation guide](https://github.com/zimfw/zimfw#installation).
-  - [Zsh](https://zsh.sourceforge.io): Built-in on macOS/Linux. The configuration file (`.zshrc`) also integrates [fzf](https://github.com/junegunn/fzf), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [tree](https://oldmanprogrammer.net/source.php?dir=projects/tree), [zoxide](https://github.com/ajeetdsouza/zoxide), [pyenv](https://github.com/pyenv/pyenv), and [nvm](https://github.com/nvm-sh/nvm).
+  - [Zsh](https://zsh.sourceforge.io): Built-in on macOS/Linux. The configuration file (`.zshrc`) also integrates [fzf](https://github.com/junegunn/fzf), [fd](https://github.com/sharkdp/fd), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [zoxide](https://github.com/ajeetdsouza/zoxide), [mise](https://mise.jdx.dev), and [mole](https://mole.fit).
 
 ## Usage (For me)
 
-1. Clone this repository to `$HOME` directory:
+1. Clone this repository to `$HOME/dotfiles`:
 
    ```bash
-   cd $HOME // or cd ~
-   git clone https://github.com/fenglinchang996/dotfiles.git
+   git clone https://github.com/fenglinchang996/dotfiles.git ~/dotfiles
+   cd ~/dotfiles
    ```
 
-   > We can actually clone the repository to any directory. However, it is recommended to clone to `$HOME` directory for simplicity.
+2. Run the bootstrap script for your platform (safe to re-run):
 
-2. Stow packages' dotfiles:
+   - **macOS**:
+     ```bash
+     ./scripts/init-macos.sh
+     ```
+   - **Ubuntu 26.04 LTS+ VM (e.g. OrbStack)**:
+     ```bash
+     ./scripts/init-ubuntu-vm.sh
+     ```
 
-   ```bash
-   cd $HOME/dotfiles
-   stow ghostty git lazygit nvim starship superfile vim zellij zim zsh
-   ```
+   > If you only want to update symlinks for a specific package manually, run `stow -R --no-folding <package>` from `~/dotfiles` (or `stow -R nvim` for `nvim`).
 
-   The conflicts may occur if the target directory contains a file or symlink with the same name as the dotfile being stowed. Resolve the conflicts and then re-run the Stow command.
-
-3. Some packages require additional actions to apply the changes:
-   - Zsh: Run `$SHELL` in the terminal to reload the `.zshrc`.
-   - Zim: Run `zimfw update` to install Zim modules added in the `.zimrc`.
+3. Post-setup steps on a new machine:
+   - Edit `~/.gitconfig` to fill in your `[user]` `name` and `email`.
+   - If using GitHub CLI, run `gh auth login`.
+   - Open a new shell (or run `exec zsh`) to load `.zshrc` and auto-install Zim modules.
+   - To update Zim modules later, run `zimfw update`.
